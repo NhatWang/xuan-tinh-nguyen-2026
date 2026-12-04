@@ -175,7 +175,7 @@ sinh viên khoa Hóa đã có tài khoản SV5T; mọi sinh viên khác bắt bu
 - **Cơ chế hàng đợi**: nhóm theo `nv1` (team) + `interviewLocation` (buổi); check-in gán số thứ tự tăng dần trong nhóm; bỏ check-in hoặc chuyển "Chờ duyệt" sẽ **xếp lại toàn bộ thứ tự** của nhóm đó.
 - **Upload ảnh 3x4 bị khoá** trừ khi `interviewResult` bắt đầu bằng "Đậu NV" — kiểm tra ở backend (`userController.uploadPhoto3x4`), không chỉ ở UI.
 - **`GET /api/interview-queue` không có auth** — public theo thiết kế (để `tracker.html` hoạt động không cần đăng nhập), nhưng lộ họ tên + MSSV ứng viên cho bất kỳ ai gọi API.
-- **`GET /api/registration/status` đang hardcode** `registrationClosed = true`, biến môi trường `REGISTRATION_CLOSED` hiện bị bỏ qua ở endpoint này (có comment trong code ghi chú việc này).
+- **`GET /api/registration/status`** đọc `REGISTRATION_CLOSED` từ env (đã bỏ hardcode `true`), thống nhất với `POST /api/registration` và `POST /api/media`.
 - **`config/adminAvatar.js` là dead code** — mapping email→avatar admin bị trùng lặp viết thẳng trong `public/admin-dashboard.js` thay vì dùng file config này.
 - **Avatar admin** (`public/admin-dashboard.js`): map theo cả `email` (admin đăng ký thủ công) lẫn `username` (admin đăng nhập qua SV5T, vd `lch_admin`), serve từ chính server (`/avatars/...`) — trước đó trỏ nhầm sang 1 domain Railway cũ đã ngừng hoạt động (404) và chỉ map theo email nên admin vào qua SV5T luôn hiện ảnh mặc định.
 - **Bug nghiêm trọng đã fix**: `admin-dashboard.js` từng có dòng `window.openPhotoModal = openPhotoModal;` tham chiếu tới 1 hàm chưa từng được định nghĩa → ném `ReferenceError` ngay khi load script, làm **toàn bộ code phía sau trong file không bao giờ chạy** (kể cả lệnh gọi `initAdmin()` → `checkAdmin()`/`loadUsers()`). Đây là nguyên nhân thật của cả avatar trống lẫn danh sách hồ sơ rỗng trên trang admin, không phải do cache trình duyệt. Đã bổ sung định nghĩa `openPhotoModal`/`closePhotoModal` (modal xem ảnh 3x4) còn thiếu.
@@ -194,5 +194,5 @@ sinh viên khoa Hóa đã có tài khoản SV5T; mọi sinh viên khác bắt bu
 | `SV5T_API_URL` | Base URL hệ thống SV5T (vd `https://cungnhau5tot.id.vn`) — cho đăng nhập nhanh tùy chọn (chỉ khoa Hóa) |
 | `SV5T_INTEGRATION_SECRET` | Secret dùng chung với `INTEGRATION_SECRET` bên SV5T — phải khớp giá trị |
 | `DAILY_API_KEY` | Tạo phòng video call Daily.co |
-| `REGISTRATION_CLOSED` | Đóng/mở nhận đăng ký mới *(hiện bị override cứng ở 1 endpoint — xem mục 7)* |
+| `REGISTRATION_CLOSED` | Đóng/mở nhận đăng ký mới |
 | `PORT` | Cổng server (Render tự set) |

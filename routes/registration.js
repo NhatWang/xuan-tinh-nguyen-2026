@@ -104,10 +104,8 @@ router.get("/status", authMiddleware, async (req, res) => {
     const hasLocalRegistration = await Registration.exists({ userId });
     const hasMediaRegistration = await MediaRegistration.exists({ userId });
 
-    // 🔴 CỜ ĐÓNG FORM — chỉnh tại đây
-    const registrationClosed = true; 
-    // sau này có thể dùng env:
-    // const registrationClosed = process.env.REGISTRATION_CLOSED === "true";
+    // Cờ đóng form — điều khiển bằng biến môi trường REGISTRATION_CLOSED
+    const registrationClosed = process.env.REGISTRATION_CLOSED === "true";
 
     res.json({
       registrationClosed,
